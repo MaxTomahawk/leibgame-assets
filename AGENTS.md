@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Project overview
 
-**leibgame-assets** is an asset pipeline and library for the Leib Game 3D project. It is not a runnable game client or server. Work here focuses on:
+**leibgame-assets** is the asset pipeline and library for [Leib the Game](https://github.com/MaxTomahawk/leibgame) — a browser-based third-person RPG platformer. This repo is not the game client itself. Work here focuses on:
 
 1. **Blender character assembly** (`model_pipeline/`) — merges FBX source models and a shared animation library into animated GLBs in `raw_assets/`.
 2. **Node.js GLTF optimization** (`scripts/optimize-assets.mjs`) — builds four quality tiers (`ultra`, `high`, `medium`, `low`) with Draco compression, mesh simplification, and WebP textures in `assets/`.
@@ -58,9 +58,49 @@ To rebuild characters from FBX sources:
 
 Blender is not required to validate the Node optimization pipeline.
 
+## Related repository: leibgame (game client)
+
+The playable game lives in a separate repo: **https://github.com/MaxTomahawk/leibgame**
+
+Clone it as a sibling directory inside this workspace (gitignored):
+
+```bash
+git clone https://github.com/MaxTomahawk/leibgame.git leibgame
+cd leibgame && npm install
+```
+
+### Running the game locally
+
+From `leibgame/`:
+
+```bash
+python3 launcher.py
+# or: python3 -m http.server 8000
+```
+
+Open **http://localhost:8000** in a browser.
+
+3D models and audio are loaded from GitHub Pages (`MaxTomahawk.github.io/leibgame-assets/assets/`) by default, so the game works without copying files from this repo. After optimizing assets here, publish or host `assets/` for the game to pick up new builds.
+
+### Playwright tests (leibgame)
+
+One-time browser install:
+
+```bash
+cd leibgame && npx playwright install chromium
+```
+
+Run tests (starts `launcher.py` automatically via `playwright.config.js`):
+
+```bash
+cd leibgame && npm run test:e2e
+```
+
+Some tests expect Firebase multiplayer connectivity and may fail in offline/cloud VMs; the HTTP server and page load are the main smoke checks.
+
 ## Lint and tests
 
-This repo has no ESLint, Prettier, or automated test suite. Validation is done by running the optimizer and checking generated GLBs in `assets/`.
+This assets repo has no ESLint, Prettier, or automated test suite. Validation is done by running the optimizer and checking generated GLBs in `assets/`. End-to-end game tests live in the **leibgame** repo.
 
 ## Key directories
 
@@ -73,9 +113,17 @@ This repo has no ESLint, Prettier, or automated test suite. Validation is done b
 
 ## Cursor Cloud specific instructions
 
-- **Required runtime:** Node.js only for the main development loop. No database, Docker, or dev server.
+### leibgame-assets (this repo)
+
+- **Required runtime:** Node.js for the asset optimizer. No database or Docker.
 - **Dependency refresh:** Run `npm install` at root and `npm install --prefix scripts` after pulling changes (see VM update script).
 - **Run command:** Always use `node scripts/optimize-assets.mjs`, not `npm run optimize`.
-- **Runtime:** Full optimization over all `raw_assets/*.glb` can take several minutes; the tmux session is a good place to run it for long jobs.
+- **Runtime:** Full optimization over all `raw_assets/*.glb` can take several minutes; use a tmux session for long jobs.
 - **Platform note:** `sharp` installs platform-specific native binaries. If `node_modules` was committed from another OS, run `npm install` on Linux to refresh bindings before optimizing.
-- **No lint/test scripts:** Skip lint and unit-test steps unless you add tooling; success means the optimizer completes without errors and tiered GLBs appear in `assets/`.
+
+### leibgame (game client, `leibgame/`)
+
+- **Clone once:** `git clone https://github.com/MaxTomahawk/leibgame.git leibgame` (see VM update script).
+- **Run:** `python3 -m http.server 8000` from `leibgame/` (or `python3 launcher.py`; launcher also opens a browser).
+- **Tests:** `npm install --prefix leibgame`, then `npx playwright install chromium` once; run `npm run test:e2e --prefix leibgame`.
+- **Assets:** Game fetches GLBs from GitHub Pages by default; local asset iteration requires hosting `assets/` or changing `ASSET_BASE_URL` in the game source.
