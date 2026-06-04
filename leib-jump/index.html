@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Leib Jump!</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js",
+            "three/": "https://cdn.jsdelivr.net/npm/three@0.128.0/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud" class="hud hidden">
+        <div class="hud-pill">🪙 <span id="hud-coins">0</span></div>
+        <div class="hud-pill">⭐ <span id="hud-stars">0</span></div>
+        <div class="hud-pill">World <span id="hud-level">1</span></div>
+        <div class="hud-pill reward">Reward <span id="hud-mult">×1</span></div>
+    </div>
+
+    <div id="menu-screen" class="screen">
+        <div class="panel nsmb-panel">
+            <p class="eyebrow">New Super Leib Bros.</p>
+            <h1>Leib Jump!</h1>
+            <p class="tagline">Procedural worlds · stomp enemies · chase stars</p>
+            <p id="load-status" class="load-status"></p>
+
+            <section>
+                <h2>Difficulty</h2>
+                <div class="btn-row">
+                    <button type="button" data-difficulty="easy" class="pill">Easy</button>
+                    <button type="button" data-difficulty="normal" class="pill">Normal</button>
+                    <button type="button" data-difficulty="hard" class="pill">Hard</button>
+                </div>
+                <p class="hint">Harder worlds = narrower platforms, more enemies, higher coin & star rewards.</p>
+            </section>
+
+            <section>
+                <h2>Character</h2>
+                <div class="btn-row">
+                    <button type="button" data-character="leib" class="pill">Leib</button>
+                    <button type="button" data-character="katinka" class="pill">Katinka</button>
+                    <button type="button" data-character="marco" class="pill">Marco</button>
+                </div>
+            </section>
+
+            <section class="controls">
+                <h2>Controls</h2>
+                <p><kbd>←</kbd> <kbd>→</kbd> move · <kbd>Space</kbd> jump · stomp enemies from above</p>
+            </section>
+
+            <button type="button" id="start-btn" class="start-btn">Start!</button>
+            <p class="hint focus-hint">Tip: click the game view if keys don't respond.</p>
+        </div>
+    </div>
+
+    <div id="overlay-screen" class="screen hidden">
+        <div class="panel nsmb-panel overlay-panel">
+            <h2 id="overlay-title">Level clear!</h2>
+            <p id="overlay-body"></p>
+            <button type="button" id="overlay-btn" class="start-btn">Continue</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
