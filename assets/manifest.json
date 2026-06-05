@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "generatedAt": "2026-06-05T00:00:00.000Z",
+  "baseUrl": "https://MaxTomahawk.github.io/leibgame-assets/assets/",
+  "namingConvention": {
+    "models": "{category}_{name}.glb in raw_assets/ — categories: player, npc, enemy, prop, misc",
+    "textures": "texture_{name}.png (optional prefix)",
+    "sounds": "sound_{name}.wav or place in sounds/effects|soundtrack/"
+  },
+  "categories": ["player", "npc", "enemy", "prop", "texture", "misc"],
+  "models": [
+    { "id": "katinka", "category": "player", "fileBase": "katinka", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Katinka", "gender": "F", "selectable": true },
+    { "id": "leib", "category": "player", "fileBase": "leib", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Leib", "gender": "M", "selectable": true, "default": true },
+    { "id": "marco", "category": "player", "fileBase": "marco", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Marco", "gender": "M", "selectable": true },
+    { "id": "weissman", "category": "player", "fileBase": "weissman", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Weissman", "gender": "M", "selectable": false },
+    { "id": "medieval_luuk", "category": "player", "fileBase": "medieval_luuk", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Medieval Luuk", "gender": "M", "selectable": false },
+    { "id": "option2", "category": "player", "fileBase": "option2", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Option 2", "gender": "M", "selectable": false },
+    { "id": "ronnie", "category": "npc", "fileBase": "ronnie", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Ronnie" },
+    { "id": "enemy", "category": "enemy", "fileBase": "enemy", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Enemy", "kind": "walker" },
+    { "id": "coin", "category": "prop", "fileBase": "coin", "prefixed": false, "tiers": ["ultra", "high", "medium", "low"], "displayName": "Coin", "kind": "collectible" }
+  ],
+  "textures": [
+    { "id": "fire", "category": "texture", "file": "fire.png", "displayName": "Fire", "usage": "projectile" },
+    { "id": "hava", "category": "texture", "file": "hava.png", "displayName": "Hava", "usage": "platform" },
+    { "id": "enemy", "category": "texture", "file": "enemy.png", "displayName": "Enemy", "usage": "ui" },
+    { "id": "image", "category": "texture", "file": "image.png", "displayName": "Screenshot", "usage": "marketing" },
+    { "id": "image2", "category": "texture", "file": "image2.png", "displayName": "Screenshot 2", "usage": "marketing" }
+  ],
+  "sounds": [
+    { "id": "jump", "category": "sound", "file": "sounds/effects/male_jump.wav", "key": "jump", "gender": "M" },
+    { "id": "jump_female", "category": "sound", "file": "sounds/effects/female_jump.wav", "key": "jump_female", "gender": "F" },
+    { "id": "coin", "category": "sound", "file": "sounds/effects/coin.wav", "key": "coin" },
+    { "id": "hava", "category": "sound", "file": "sounds/effects/hava.wav", "key": "hava" },
+    { "id": "shoot", "category": "sound", "file": "sounds/effects/spit.wav", "key": "shoot" },
+    { "id": "fail", "category": "sound", "file": "sounds/effects/fail.wav", "key": "fail" },
+    { "id": "win", "category": "sound", "file": "sounds/effects/win.wav", "key": "win" },
+    { "id": "bgm", "category": "sound", "file": "sounds/soundtrack/hava_leib.mp3", "key": "bgm", "loop": true }
+  ]
+}

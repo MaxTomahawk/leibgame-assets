@@ -7,6 +7,9 @@ import draco3d from 'draco3d';
 import sharp from 'sharp'; 
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Configuratie
 const INPUT_DIR = './raw_assets';
@@ -90,4 +93,13 @@ async function main() {
     }
 }
 
-main().catch(err => console.error(err));
+main()
+    .then(async () => {
+        const { spawn } = await import('child_process');
+        console.log('\n📋 Regenerating asset manifest...');
+        await new Promise((resolve, reject) => {
+            const proc = spawn('node', ['generate-manifest.mjs'], { cwd: __dirname, stdio: 'inherit' });
+            proc.on('close', code => code === 0 ? resolve() : reject(new Error(`manifest generation exited ${code}`)));
+        });
+    })
+    .catch(err => console.error(err));
