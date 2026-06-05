@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "baseUrl": "https://MaxTomahawk.github.io/leibgame-assets/assets/",
+  "generatedAt": "2026-06-05T06:30:34.604Z",
+  "naming": {
+    "modelPattern": "<purpose>_<name>_<quality>.glb",
+    "purposes": [
+      "player",
+      "npc",
+      "enemy",
+      "collectible"
+    ],
+    "qualityTiers": [
+      "ultra",
+      "high",
+      "medium",
+      "low"
+    ]
+  },
+  "purposes": {
+    "player": [
+      {
+        "id": "player_katinka",
+        "type": "model",
+        "displayName": "Katinka",
+        "scale": 1,
+        "files": {
+          "high": "player_katinka_high.glb",
+          "low": "player_katinka_low.glb",
+          "medium": "player_katinka_medium.glb",
+          "ultra": "player_katinka_ultra.glb"
+        },
+        "gender": "F"
+      },
+      {
+        "id": "player_leib",
+        "type": "model",
+        "displayName": "Leib",
+        "scale": 1,
+        "files": {
+          "high": "player_leib_high.glb",
+          "low": "player_leib_low.glb",
+          "medium": "player_leib_medium.glb",
+          "ultra": "player_leib_ultra.glb"
+        }
+      },
+      {
+        "id": "player_marco",
+        "type": "model",
+        "displayName": "Marco",
+        "scale": 1,
+        "files": {
+          "high": "player_marco_high.glb",
+          "low": "player_marco_low.glb",
+          "medium": "player_marco_medium.glb",
+          "ultra": "player_marco_ultra.glb"
+        }
+      },
+      {
+        "id": "player_weissman",
+        "type": "model",
+        "displayName": "Weissman",
+        "scale": 1,
+        "files": {
+          "high": "player_weissman_high.glb",
+          "low": "player_weissman_low.glb",
+          "medium": "player_weissman_medium.glb",
+          "ultra": "player_weissman_ultra.glb"
+        }
+      }
+    ],
+    "npc": [
+      {
+        "id": "npc_medieval_luuk",
+        "type": "model",
+        "displayName": "Medieval Luuk",
+        "scale": 1,
+        "files": {
+          "high": "npc_medieval_luuk_high.glb",
+          "low": "npc_medieval_luuk_low.glb",
+          "medium": "npc_medieval_luuk_medium.glb",
+          "ultra": "npc_medieval_luuk_ultra.glb"
+        }
+      },
+      {
+        "id": "npc_option2",
+        "type": "model",
+        "displayName": "Option 2",
+        "scale": 1,
+        "files": {
+          "high": "npc_option2_high.glb",
+          "low": "npc_option2_low.glb",
+          "medium": "npc_option2_medium.glb",
+          "ultra": "npc_option2_ultra.glb"
+        }
+      },
+      {
+        "id": "npc_ronnie",
+        "type": "model",
+        "displayName": "Ronnie",
+        "scale": 1,
+        "files": {
+          "high": "npc_ronnie_high.glb",
+          "low": "npc_ronnie_low.glb",
+          "medium": "npc_ronnie_medium.glb",
+          "ultra": "npc_ronnie_ultra.glb"
+        }
+      }
+    ],
+    "enemy": [
+      {
+        "id": "enemy_cloud_imp",
+        "type": "model",
+        "displayName": "Cloud Imp",
+        "scale": 1,
+        "files": {
+          "high": "enemy_cloud_imp_high.glb",
+          "low": "enemy_cloud_imp_low.glb",
+          "medium": "enemy_cloud_imp_medium.glb",
+          "ultra": "enemy_cloud_imp_ultra.glb"
+        }
+      }
+    ],
+    "collectible": [
+      {
+        "id": "collectible_coin",
+        "type": "model",
+        "displayName": "Coin",
+        "scale": 1,
+        "files": {
+          "high": "collectible_coin_high.glb",
+          "low": "collectible_coin_low.glb",
+          "medium": "collectible_coin_medium.glb",
+          "ultra": "collectible_coin_ultra.glb"
+        }
+      }
+    ],
+    "texture": [
+      {
+        "id": "texture_cloud_tile",
+        "type": "texture",
+        "displayName": "Cloud Tile",
+        "files": {
+          "default": "hava.png"
+        }
+      },
+      {
+        "id": "texture_fireball",
+        "type": "texture",
+        "displayName": "Fireball",
+        "files": {
+          "default": "fire.png"
+        }
+      }
+    ],
+    "audio": [
+      {
+        "id": "audio_music_hava_leib",
+        "type": "audio",
+        "channel": "music",
+        "displayName": "Hava Leib",
+        "files": {
+          "default": "sounds/soundtrack/hava_leib.mp3"
+        }
+      },
+      {
+        "id": "audio_sfx_coin",
+        "type": "audio",
+        "channel": "sfx",
+        "displayName": "Coin",
+        "files": {
+          "default": "sounds/effects/coin.wav"
+        }
+      },
+      {
+        "id": "audio_sfx_fail",
+        "type": "audio",
+        "channel": "sfx",
+        "displayName": "Fail",
+        "files": {
+          "default": "sounds/effects/fail.wav"
+        }
+      },
+      {
+        "id": "audio_sfx_hava",
+        "type": "audio",
+        "channel": "sfx",
+        "displayName": "Hava",
+        "files": {
+          "default": "sounds/effects/hava.wav"
+        }
+      },
+      {
+        "id": "audio_sfx_jump_female",
+        "type": "audio",
+        "channel": "sfx",
+        "displayName": "Female Jump",
+        "files": {
+          "default": "sounds/effects/female_jump.wav"
+        }
+      },
+      {
+        "id": "audio_sfx_jump_male",
+        "type": "audio",
+        "channel": "sfx",
+        "displayName": "Male Jump",
+        "files": {
+          "default": "sounds/effects/male_jump.wav"
+        }
+      },
+      {
+        "id": "audio_sfx_shoot",
+        "type": "audio",
+        "channel": "sfx",
+        "displayName": "Spit",
+        "files": {
+          "default": "sounds/effects/spit.wav"
+        }
+      },
+      {
+        "id": "audio_sfx_win",
+        "type": "audio",
+        "channel": "sfx",
+        "displayName": "Win",
+        "files": {
+          "default": "sounds/effects/win.wav"
+        }
+      }
+    ]
+  }
+}

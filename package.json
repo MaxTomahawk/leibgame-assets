@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Asset pipeline",
   "scripts": {
-    "optimize": "node scripts/optimize-assets.js"
+    "optimize": "node scripts/optimize-assets.mjs",
+    "manifest": "node scripts/generate-asset-manifest.mjs"
   },
   "dependencies": {
     "@gltf-transform/core": "^4.2.1",

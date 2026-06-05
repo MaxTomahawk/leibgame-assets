@@ -11,6 +11,17 @@ import path from 'path';
 // Configuratie
 const INPUT_DIR = './raw_assets';
 const OUTPUT_DIR = './assets';
+const PURPOSE_PREFIX_BY_SOURCE = {
+    leib: 'player',
+    katinka: 'player',
+    marco: 'player',
+    weissman: 'player',
+    ronnie: 'npc',
+    medieval_luuk: 'npc',
+    option2: 'npc',
+    enemy: 'enemy',
+    coin: 'collectible'
+};
 
 // Kwaliteitsinstellingen
 const TIERS = {
@@ -37,6 +48,8 @@ async function main() {
     for (const file of files) {
         const inputPath = path.join(INPUT_DIR, file);
         const baseName = file.replace('.glb', '');
+        const purpose = PURPOSE_PREFIX_BY_SOURCE[baseName];
+        const outputBaseName = purpose ? `${purpose}_${baseName}` : baseName;
         console.log(`\n📦 Processing: ${file}`);
 
         const originalDoc = await io.read(inputPath);
@@ -83,7 +96,7 @@ async function main() {
 
             await doc.transform(...transforms);
 
-            const outName = `${baseName}_${tierName}.glb`;
+            const outName = `${outputBaseName}_${tierName}.glb`;
             await io.write(path.join(OUTPUT_DIR, outName), doc);
             console.log(`      ✅ Saved ${outName}`);
         }
